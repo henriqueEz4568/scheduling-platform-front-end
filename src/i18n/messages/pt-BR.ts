@@ -73,6 +73,11 @@ const ptBR = {
     todaysSchedule: "Agenda de hoje",
     upcomingTitle: "Próximos agendamentos",
     upcomingDescription: "Próximos 5 agendamentos",
+    loading: "Carregando agenda...",
+    loadError: "Não foi possível carregar a agenda.",
+    todayEmpty: "Nenhum agendamento para hoje.",
+    upcomingEmpty: "Nenhum agendamento nos próximos dias.",
+    todayCount: "{count} agendamento(s) hoje",
   },
   status: {
     confirmed: "Confirmado",

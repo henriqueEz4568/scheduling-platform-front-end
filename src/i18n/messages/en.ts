@@ -75,6 +75,11 @@ const en: Messages = {
     todaysSchedule: "Today's Schedule",
     upcomingTitle: "Upcoming Appointments",
     upcomingDescription: "Next 5 bookings",
+    loading: "Loading schedule...",
+    loadError: "Unable to load the schedule.",
+    todayEmpty: "No bookings for today.",
+    upcomingEmpty: "No bookings in the coming days.",
+    todayCount: "{count} booking(s) today",
   },
   status: {
     confirmed: "Confirmed",
