@@ -282,8 +282,8 @@ export default function DashboardPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Today's Schedule */}
-          <div className="lg:col-span-2">
-            <Card>
+          <div className="lg:col-span-2 flex">
+            <Card className="flex w-full flex-col">
               <CardHeader>
                 <CardTitle>{t("dashboard.todaysSchedule")}</CardTitle>
                 <CardDescription>
@@ -295,7 +295,7 @@ export default function DashboardPage() {
                     : ""}
                 </CardDescription>
               </CardHeader>
-              <CardContent>
+              <CardContent className="flex-1">
                 {isLoading || todaysSchedule.length === 0 ? (
                   renderPlaceholder(4, t("dashboard.todayEmpty"))
                 ) : (
@@ -331,15 +331,15 @@ export default function DashboardPage() {
           </div>
 
           {/* Upcoming Appointments */}
-          <div>
-            <Card>
+          <div className="flex">
+            <Card className="flex w-full flex-col">
               <CardHeader>
                 <CardTitle>{t("dashboard.upcomingTitle")}</CardTitle>
                 <CardDescription>
                   {t("dashboard.upcomingDescription")}
                 </CardDescription>
               </CardHeader>
-              <CardContent>
+              <CardContent className="flex-1">
                 {isLoading || upcomingAppointments.length === 0 ? (
                   renderPlaceholder(3, t("dashboard.upcomingEmpty"))
                 ) : (
