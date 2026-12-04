@@ -34,6 +34,12 @@ const ONE_YEAR_IN_SECONDS = 60 * 60 * 24 * 365;
  * never overrides their choice.
  */
 function detectLocaleForRequest(request: NextRequest) {
+  // Without Next's i18n routing there is no locale to switch to, and
+  // NextURL rejects the assignment below. Unit tests build bare requests.
+  if (!request.nextUrl.locale) {
+    return null;
+  }
+
   if (request.cookies.get(LOCALE_COOKIE)?.value) {
     return null;
   }
