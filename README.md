@@ -1,4 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Plataforma de Agendamento
+
+Painel web para prestadores de serviço (salões, clínicas, estúdios, oficinas)
+gerenciarem agenda, serviços e clientes. Front-end completo em Next.js com
+camada BFF, pensado para rodar sobre uma API própria — e com um **modo demo
+sem backend**, para quem quiser abrir e testar.
+
+> **Demo:** _adicione aqui a URL do deploy_ · login aceita qualquer e-mail e senha no modo release
+>
+> **Screenshots:** _adicione aqui 2–3 imagens em `docs/`_
+
+## O problema
+
+Prestador de serviço autônomo controla agenda por WhatsApp e caderno. Os
+problemas são sempre os mesmos: horário marcado em duplicidade, cliente que
+não sabe quanto custa o serviço, e nenhuma visão de quanto entrou no mês.
+
+## O que foi resolvido
+
+| Necessidade | Como foi atendido |
+| ----------- | ----------------- |
+| Ver o dia sem abrir conversa | Dashboard com a agenda de hoje e os próximos agendamentos, com status de pagamento |
+| Histórico consultável | Listagem paginada de agendamentos com filtro por página e totalizadores |
+| Cadastro de serviços e preços | Serviços com duração e preço, usados no cálculo do horário final |
+| Agendar sem errar horário | Formulário com validação de datas (zod) e escolha entre cliente existente ou novo |
+| Atender público variado | Interface em pt-BR, inglês e espanhol |
+| Avisar sem recarregar a tela | Notificações em tempo real via socket.io |
+
+## Decisões técnicas
+
+- **BFF em `src/pages/api`** em vez de chamar a API direto do navegador: o token
+  de sessão fica em cookie `httpOnly`, então um XSS não o lê, e a URL do backend
+  nunca é exposta no bundle.
+- **`middleware.ts`** barra rota privada antes de renderizar, em vez de redirecionar
+  depois que a tela já apareceu.
+- **Schemas zod compartilhados** entre o formulário e o BFF: a mesma regra valida
+  nos dois lados, sem duplicar.
+- **Modo release com dados em memória**: a aplicação roda e é avaliável sem
+  subir backend nenhum — o que torna a demo possível.
+- **Paleta derivada de 4 variáveis OKLCH**: trocar a cor da marca de um cliente
+  é mudar dois números, não caçar `#hex` pelo projeto.
+- **CI no GitHub Actions** rodando lint, typecheck, testes e build em Node 20 e 22.
+
+## Stack
+
+Next.js 15 (Pages Router) · TypeScript · Tailwind CSS 4 · shadcn/ui · react-hook-form + zod · axios · socket.io-client · vitest
 
 ## Primeiros passos
 
@@ -197,18 +242,3 @@ t("dashboard.welcome", { name: "Ana" }); // "Bem-vindo de volta, Ana!"
 As mensagens de validação dos schemas zod (`src/lib/schemas`) são chaves
 (`validation.*`), traduzidas na tela com `tm()`. Mensagens que vêm do backend
 são exibidas como chegam.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
