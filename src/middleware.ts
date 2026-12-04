@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { AUTH_COOKIE_NAME, hasActiveSession } from "@/lib/auth/session";
-import { LOCALE_COOKIE } from "@/i18n/config";
+import { DEFAULT_LOCALE, LOCALE_COOKIE } from "@/i18n/config";
 import { detectLocale } from "@/i18n/detect-locale";
 
 const LOGIN_PATH = "/";
@@ -34,9 +34,11 @@ const ONE_YEAR_IN_SECONDS = 60 * 60 * 24 * 365;
  * never overrides their choice.
  */
 function detectLocaleForRequest(request: NextRequest) {
-  // Without Next's i18n routing there is no locale to switch to, and
-  // NextURL rejects the assignment below. Unit tests build bare requests.
-  if (!request.nextUrl.locale) {
+  // A locale other than the default means the URL carries an explicit
+  // prefix (/en, /es): the visitor asked for that language, so leave it
+  // alone. An empty locale means i18n routing is off (bare unit requests),
+  // and NextURL would reject the assignment below.
+  if (request.nextUrl.locale !== DEFAULT_LOCALE) {
     return null;
   }
 
