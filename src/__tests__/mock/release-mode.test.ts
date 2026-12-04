@@ -44,11 +44,16 @@ describe("mockAdapter", () => {
   });
 
   it("paginates GET /bookings", async () => {
-    const { data } = await api.get("/bookings", { params: { page: 2, limit: 5 } });
+    const limit = 5;
+    const { data } = await api.get("/bookings", { params: { page: 2, limit } });
 
     expect(data.totalRows).toBeGreaterThanOrEqual(8);
-    expect(data.totalPages).toBe(Math.ceil(data.totalRows / 5));
-    expect(data.bookings.length).toBe(data.totalRows - 5);
+    expect(data.totalPages).toBe(Math.ceil(data.totalRows / limit));
+
+    // Page 2 is full unless the seed runs out partway through it, so this
+    // holds for any seed size instead of only for one that fits in two pages.
+    const remaining = Math.max(0, data.totalRows - limit);
+    expect(data.bookings.length).toBe(Math.min(limit, remaining));
   });
 
   it("rejects unmapped routes with a 404 AxiosError", async () => {

@@ -75,6 +75,11 @@ const es: Messages = {
     todaysSchedule: "Agenda de hoy",
     upcomingTitle: "Próximas reservas",
     upcomingDescription: "Próximas 5 reservas",
+    loading: "Cargando agenda...",
+    loadError: "No se pudo cargar la agenda.",
+    todayEmpty: "No hay reservas para hoy.",
+    upcomingEmpty: "No hay reservas en los próximos días.",
+    todayCount: "{count} reserva(s) hoy",
   },
   status: {
     confirmed: "Confirmada",

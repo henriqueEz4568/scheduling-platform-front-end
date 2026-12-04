@@ -47,15 +47,59 @@ const booking = (
 const [ana, bruno, carla, diego, elisa] = customers;
 const [corte, barba, coloracao, manicure] = services;
 
+/**
+ * Booking times are generated relative to the day the server starts, so the
+ * release demo always has a populated "today" instead of a fixed date that
+ * silently becomes past. `dayOffset` is counted from today and the time is
+ * local, which is what the dashboard groups by.
+ */
+const at = (dayOffset: number, hour: number, minute = 0): Date => {
+  const date = new Date();
+  date.setDate(date.getDate() + dayOffset);
+  date.setHours(hour, minute, 0, 0);
+  return date;
+};
+
+const slot = (
+  dayOffset: number,
+  hour: number,
+  minute: number,
+  durationMinutes: number,
+): { start: string; end: string } => {
+  const start = at(dayOffset, hour, minute);
+  const end = new Date(start.getTime() + durationMinutes * 60_000);
+  return { start: start.toISOString(), end: end.toISOString() };
+};
+
+const scheduled = (
+  id: string,
+  dayOffset: number,
+  hour: number,
+  minute: number,
+  customer: Customer,
+  service: CreatedService,
+  statusName: string,
+  paymentStatusName: string,
+): CreatedAppointment => {
+  const { start, end } = slot(dayOffset, hour, minute, service.duration);
+  return booking(id, start, end, customer, service, statusName, paymentStatusName);
+};
+
 const bookings: CreatedAppointment[] = [
-  booking("1", "2026-10-20T12:00:00.000Z", "2026-10-20T12:30:00.000Z", ana, corte, "confirmed", "paid"),
-  booking("2", "2026-10-20T13:00:00.000Z", "2026-10-20T13:20:00.000Z", bruno, barba, "pending", "pending"),
-  booking("3", "2026-10-21T14:00:00.000Z", "2026-10-21T15:30:00.000Z", carla, coloracao, "confirmed", "pending"),
-  booking("4", "2026-10-21T17:00:00.000Z", "2026-10-21T17:45:00.000Z", diego, manicure, "cancelled", "refunded"),
-  booking("5", "2026-10-22T12:30:00.000Z", "2026-10-22T13:00:00.000Z", elisa, corte, "confirmed", "paid"),
-  booking("6", "2026-10-23T16:00:00.000Z", "2026-10-23T16:20:00.000Z", ana, barba, "pending", "pending"),
-  booking("7", "2026-10-24T13:00:00.000Z", "2026-10-24T13:45:00.000Z", carla, manicure, "cancelled", "pending"),
-  booking("8", "2026-10-27T18:00:00.000Z", "2026-10-27T19:30:00.000Z", bruno, coloracao, "confirmed", "paid"),
+  // Yesterday - already settled, gives the list some history.
+  scheduled("1", -1, 14, 0, carla, coloracao, "confirmed", "paid"),
+  scheduled("2", -1, 16, 30, diego, manicure, "cancelled", "refunded"),
+  // Today - what the dashboard shows under "today's schedule".
+  scheduled("3", 0, 9, 0, ana, corte, "confirmed", "paid"),
+  scheduled("4", 0, 10, 30, bruno, barba, "in-progress", "pending"),
+  scheduled("5", 0, 13, 0, elisa, manicure, "confirmed", "pending"),
+  scheduled("6", 0, 15, 0, carla, corte, "pending", "pending"),
+  // Next days - "upcoming appointments".
+  scheduled("7", 1, 9, 30, diego, barba, "confirmed", "pending"),
+  scheduled("8", 1, 11, 0, ana, coloracao, "pending", "pending"),
+  scheduled("9", 2, 14, 0, bruno, corte, "confirmed", "paid"),
+  scheduled("10", 3, 10, 0, elisa, coloracao, "pending", "pending"),
+  scheduled("11", 5, 16, 0, carla, manicure, "confirmed", "pending"),
 ];
 
 const users: AuthUser[] = [owner];

@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
   i18n: {
     locales: [...LOCALES],
     defaultLocale: DEFAULT_LOCALE,
+    // Next's own detection only reads Accept-Language, and only on "/".
+    // src/middleware.ts replaces it: region first, then Accept-Language,
+    // then DEFAULT_LOCALE, on every matched route.
+    localeDetection: false,
   },
 };
 
